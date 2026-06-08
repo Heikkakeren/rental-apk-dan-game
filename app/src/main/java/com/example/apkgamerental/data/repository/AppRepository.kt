@@ -5,6 +5,7 @@ import com.example.apkgamerental.data.entity.CartEntity
 import com.example.apkgamerental.data.entity.ProductEntity
 import com.example.apkgamerental.data.entity.RentalEntity
 import com.example.apkgamerental.data.entity.UserEntity
+import com.example.apkgamerental.data.relation.AdminCartWithDetails
 import com.example.apkgamerental.data.relation.CartWithProduct
 import com.example.apkgamerental.data.relation.RentalWithDetails
 import com.example.apkgamerental.data.relation.RentalWithProduct
@@ -57,6 +58,9 @@ class AppRepository(private val database: AppDatabase) {
     // ===== Cart Operations =====
     fun getCartWithProducts(userId: Int): Flow<List<CartWithProduct>> =
         cartDao.getCartWithProducts(userId)
+
+    fun getAllCartsWithDetails(): Flow<List<AdminCartWithDetails>> =
+        cartDao.getAllCartsWithDetails()
 
     suspend fun addToCart(userId: Int, productId: Int) {
         val existing = cartDao.getCartItem(userId, productId)

@@ -19,6 +19,7 @@ import com.example.apkgamerental.ui.components.BuyerBottomNavBar
 import com.example.apkgamerental.ui.screen.LoginScreen
 import com.example.apkgamerental.ui.screen.RegisterScreen
 import com.example.apkgamerental.ui.screen.admin.AdminDashboardScreen
+import com.example.apkgamerental.ui.screen.admin.AdminCartScreen
 import com.example.apkgamerental.ui.screen.admin.ProductFormScreen
 import com.example.apkgamerental.ui.screen.admin.ProductManagementScreen
 import com.example.apkgamerental.ui.screen.admin.RentalApprovalScreen
@@ -27,6 +28,7 @@ import com.example.apkgamerental.ui.screen.buyer.CatalogScreen
 import com.example.apkgamerental.ui.screen.buyer.HistoryScreen
 import com.example.apkgamerental.ui.screen.buyer.HomeScreen
 import com.example.apkgamerental.ui.theme.DarkBackground
+import com.example.apkgamerental.viewmodel.AdminCartViewModel
 import com.example.apkgamerental.viewmodel.AuthViewModel
 import com.example.apkgamerental.viewmodel.CartViewModel
 import com.example.apkgamerental.viewmodel.DashboardViewModel
@@ -174,6 +176,9 @@ fun AppNavigation() {
                     onNavigateToRentals = {
                         navController.navigate(Screen.RentalApproval.route)
                     },
+                    onNavigateToCarts = {
+                        navController.navigate(Screen.AdminCart.route)
+                    },
                     onLogout = {
                         authViewModel.logout()
                         navController.navigate(Screen.Login.route) {
@@ -216,6 +221,14 @@ fun AppNavigation() {
                 val rentalViewModel: RentalViewModel = viewModel()
                 RentalApprovalScreen(
                     rentalViewModel = rentalViewModel,
+                    onBack = { navController.popBackStack() }
+                )
+            }
+            
+            composable(Screen.AdminCart.route) {
+                val adminCartViewModel: AdminCartViewModel = viewModel()
+                AdminCartScreen(
+                    adminCartViewModel = adminCartViewModel,
                     onBack = { navController.popBackStack() }
                 )
             }

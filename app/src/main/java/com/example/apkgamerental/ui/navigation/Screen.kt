@@ -22,4 +22,5 @@ sealed class Screen(val route: String) {
         }
     }
     object RentalApproval : Screen("rental_approval")
+    object AdminCart : Screen("admin_cart")
 }

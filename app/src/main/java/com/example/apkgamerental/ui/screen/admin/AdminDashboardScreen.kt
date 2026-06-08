@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Inventory
 import androidx.compose.material.icons.filled.PendingActions
 import androidx.compose.material.icons.filled.People
+import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -52,6 +53,7 @@ fun AdminDashboardScreen(
     dashboardViewModel: DashboardViewModel,
     onNavigateToProducts: () -> Unit,
     onNavigateToRentals: () -> Unit,
+    onNavigateToCarts: () -> Unit,
     onLogout: () -> Unit
 ) {
     val totalUsers by dashboardViewModel.totalUsers.collectAsState()
@@ -171,6 +173,36 @@ fun AdminDashboardScreen(
                         Column {
                             Text("Konfirmasi Peminjaman", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = TextPrimary)
                             Text("Approve pesanan masuk dari pembeli", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
+                        }
+                    }
+                    Icon(Icons.Default.ChevronRight, contentDescription = null, tint = Color.Gray)
+                }
+            }
+
+            GlassCard(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onNavigateToCarts() }
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            modifier = Modifier
+                                .size(48.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(NeonPurple.copy(alpha = 0.2f)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(Icons.Default.ShoppingCart, contentDescription = null, tint = NeonPurple)
+                        }
+                        Spacer(modifier = Modifier.width(16.dp))
+                        Column {
+                            Text("Pantau Keranjang User", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = TextPrimary)
+                            Text("Lihat aktivitas keranjang belanja pengguna", style = MaterialTheme.typography.bodySmall, color = Color.Gray)
                         }
                     }
                     Icon(Icons.Default.ChevronRight, contentDescription = null, tint = Color.Gray)
